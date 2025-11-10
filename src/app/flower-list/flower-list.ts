@@ -1,23 +1,32 @@
-import { Component } from '@angular/core';
+import {Component, OnDestroy} from '@angular/core';
 import {FlowerData} from '../flower-data';
 import {AsyncPipe} from '@angular/common';
-import {Observable} from 'rxjs';
+import {Observable, Subscription} from 'rxjs';
 import {Flower} from '../json-structure';
+import {RouterLink} from '@angular/router';
 
 
 @Component({
   selector: 'app-catalog',
   imports: [
-    AsyncPipe
+    AsyncPipe,
+    RouterLink
   ],
   templateUrl: './flower-list.html',
   styleUrl: './flower-list.css',
 })
-export class FlowerList {
+export class FlowerList implements OnDestroy{
 
-  flowers: Observable<Flower[]>;
+  flowers: Flower[] = [];
+  flowersSub: Subscription | undefined;
 
   constructor(public flowerData: FlowerData) {
-    this.flowers = flowerData.getFlowerList();
+    this.flowersSub = flowerData.getFlowerList().subscribe(
+      flowers => this.flowers = flowers
+    );
+  }
+
+  ngOnDestroy() {
+    this.flowersSub?.unsubscribe();
   }
 }

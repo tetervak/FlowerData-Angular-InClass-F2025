@@ -22,5 +22,14 @@ export class FlowerData {
     )
   }
 
+  getFlowerById(id: string): Observable<Flower | undefined >{
+    return this.getFlowerList().pipe(
+      map(
+        (flowers: Flower[]): Flower | undefined =>
+        flowers.find((f: Flower) => f.id === id)
+      )
+    )
+  }
+
 
 }

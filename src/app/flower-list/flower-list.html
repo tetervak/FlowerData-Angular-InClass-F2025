@@ -2,7 +2,10 @@
 
 <h3>Flower List</h3>
 <ol>
-    @for (flower of (flowers | async); track $index){
-      <li>{{flower.label}}</li>
+    @for (flower of flowers; track $index){
+      <li>
+        {{flower.label}}
+        <a routerLink="/flowers/{{flower.id}}">Details</a>
+      </li>
     }
 </ol>
