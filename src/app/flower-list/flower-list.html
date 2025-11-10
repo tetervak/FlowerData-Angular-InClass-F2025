@@ -1,0 +1,8 @@
+<h2>Catalog Page</h2>
+
+<h3>Flower List</h3>
+<ol>
+    @for (flower of (flowers | async); track $index){
+      <li>{{flower.label}}</li>
+    }
+</ol>
